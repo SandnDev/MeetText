@@ -2,13 +2,15 @@
 *.so
 *.dylib
 *.py[cod]
+*.pdb
 __pycache__/
 *.egg-info/
-
+dist/
 build/
 _skbuild/
 .venv/
-
+# files
+prototype.py
 # Tool caches
 .ruff_cache/
 .mypy_cache/

@@ -16,7 +16,7 @@
         font-size="39"
         font-weight="700"
         font-style="italic"
-        fill="#FFFFFF">Text</text>
+        fill="#FFFFFF">Meet</text>
 
   <text x="252.5" y="58"
         text-anchor="middle"
@@ -24,5 +24,5 @@
         font-size="39"
         font-weight="700"
         font-style="italic"
-        fill="#FFFFFF">Match</text>
+        fill="#FFFFFF">Text</text>
 </svg>

@@ -1,6 +1,3 @@
 #pragma once
 
-namespace textmatch
-{
-
-} // text matching namespace
+namespace meettext {} // namespace meettext

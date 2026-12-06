@@ -1,0 +1,20 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "uv (.venv)",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "Python_EXECUTABLE": "${sourceDir}/.venv/Scripts/python.exe",
+        "Python_FIND_VIRTUALENV": "ONLY"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "default",
+      "configurePreset": "default"
+    }
+  ]
+}

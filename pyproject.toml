@@ -1,20 +1,25 @@
 [build-system]
 requires = [
     "scikit-build-core>=1.1",
-    "nanobind==2.9.2",
+    "nanobind==3.1.0",
 ]
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "textmatch"
+name = "meettext"
 version = "0.1.0"
 description = "Python library written in C++ with multiple fuzzy matching algorithms."
 readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "SandnDev" }]
 requires-python = ">=3.11"
 dependencies = []
+[project.urls]
+Repository = "https://github.com/SandnDev/MeetText"
 
 [dependency-groups]
 dev = [
+    "nanobind>=3.1.0",
     "pytest>=8.0",
     "ruff>=0.8.0",
     "ty>=0.0.1a1",
@@ -23,16 +28,22 @@ dev = [
 [tool.uv]
 default-groups = ["dev"]
 package = true
+[tool.pytest.ini_options]
+testpaths  = ["python/tests"]
+addopts = "-v --strict-markers"
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+pythonpath = ["python"]
 
 [tool.scikit-build]
-wheel.packages = ["python/textmatch"]
+wheel.packages = ["python/meettext"]
 build-dir = "build/{wheel_tag}"
 
 [tool.ruff]
 target-version = "py311"
 line-length = 88
 indent-width = 4
-src = ["python", "tests"]
+src = ["python"]
 extend-exclude = [
     ".venv",
     "build",
@@ -54,7 +65,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["textmatch"]
+known-first-party = ["meettext"]
 
 [tool.ruff.format]
 quote-style = "double"
