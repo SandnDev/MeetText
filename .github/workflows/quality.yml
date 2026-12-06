@@ -1,6 +1,7 @@
 name: Format & Typecheck
 
 on:
+
   push:
     branches:
       - main
@@ -28,14 +29,20 @@ jobs:
           uv run ruff check
           uv run ty check
 
-      - name: Install clang-format
+      - name: Install C++ tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-format
+          sudo apt-get install -y clang-format clang-tidy cmake ninja-build
+
+      - name: Configure C++ (generate compile_commands.json)
+        run: |
+          uv run cmake -B build -G Ninja
 
       - name: Check C++ formatting
         run: |
-          files=$(git ls-files '*.cpp' '*.cc' '*.cxx' '*.h' '*.hpp')
-          if [ -n "$files" ]; then
-            clang-format --dry-run --Werror $files
-          fi
+          git ls-files -z 'cpp/*.cpp' 'cpp/*.hpp' 'cpp/*.c' 'cpp/*.h' \
+          | xargs -0 -r clang-format --dry-run -Werror
+          
+      - name: Check C++ tidy
+        run: |
+          run-clang-tidy -p build 'cpp/.*'
