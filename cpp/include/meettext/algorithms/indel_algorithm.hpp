@@ -1,6 +1,6 @@
 #pragma once
+#include <meettext/algorithms/algorithm.hpp>
 #include <string_view>
-#include <textmatch/algorithms/algorithm.hpp>
 namespace meettext::algorithms {
 
 class IndelAlgorithm : public meettext::algorithms::Algorithm {
@@ -13,6 +13,6 @@ class IndelAlgorithm : public meettext::algorithms::Algorithm {
     /// @param input first sentence to match
     /// @param target second sentence to match
     /// @return score between 0-100
-    float match(std::string_view input, std::string_view target) const;
+    [[nodiscard]] double match(std::string_view input, std::string_view target) const override;
 };
 } // namespace meettext::algorithms

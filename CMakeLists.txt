@@ -45,8 +45,8 @@ set_target_properties(meettext_core PROPERTIES
 nanobind_add_module(_native
     cpp/src/bindings.cpp
 )
-target_link_libraries(_native PRIVATE meettext_core)
 target_link_libraries(meettext_core PRIVATE rapidfuzz::rapidfuzz)
+target_link_libraries(_native PRIVATE meettext_core)
 
 # Make the python/meettext dir
 set(PYTHON_PKG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/python/meettext")

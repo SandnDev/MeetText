@@ -13,8 +13,8 @@ class Algorithm {
     /// @param target the target to compare
     /// @return A similarity score between 0.0 and 100
     [[nodiscard]]
-    virtual float match(std::string_view input, std::string_view target) const {
-        return (input == target) ? 100.0f : 0.0f;
+    virtual double match(std::string_view input, std::string_view target) const {
+        return (input == target) ? 100.0 : 0.0;
     }
 };
 }; // namespace meettext::algorithms
