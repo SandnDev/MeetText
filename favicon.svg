@@ -1,0 +1,28 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 360 90"
+     width="360"
+     height="90">
+
+  <rect x="8" y="12" width="145" height="66" fill="#176B45"/>
+  <rect x="3" y="12" width="10" height="66" fill="#176B45" rx="5"/>
+
+  <rect x="153" y="12" width="199" height="66"  fill="#263943"/>
+  <rect x="347" y="12" width="10" height="66" rx="5" fill="#263943"/>
+
+  <text x="80.5" y="58"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="39"
+        font-weight="700"
+        font-style="italic"
+        fill="#FFFFFF">Text</text>
+
+  <text x="252.5" y="58"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="39"
+        font-weight="700"
+        font-style="italic"
+        fill="#FFFFFF">Match</text>
+</svg>

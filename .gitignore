@@ -1,0 +1,15 @@
+*.pyd
+*.so
+*.dylib
+*.py[cod]
+__pycache__/
+*.egg-info/
+
+build/
+_skbuild/
+.venv/
+
+# Tool caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
