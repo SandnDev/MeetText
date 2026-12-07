@@ -28,6 +28,12 @@ dev = [
 [tool.uv]
 default-groups = ["dev"]
 package = true
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "CMakeLists.txt" },
+    { file = "cpp/**/*.cpp" },
+    { file = "cpp/**/*.hpp" },
+]
 [tool.pytest.ini_options]
 testpaths  = ["python/tests"]
 addopts = "-v --strict-markers"

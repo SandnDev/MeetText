@@ -9,7 +9,8 @@ A high-performance text matching library for Python, powered by C++.
 
 ## Description
 
-TextMatch provides multiple fuzzy matching algorithms through native C++ implementations, exposed to Python.
+MeetText provides multiple fuzzy matching algorithms through native C++ implementations with RapidFuzzy exposed to Python.
+
 
 ## Warning
 

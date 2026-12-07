@@ -28,7 +28,6 @@ FetchContent_Declare(rapidfuzz
   GIT_SHALLOW TRUE 
   )
 FetchContent_MakeAvailable(rapidfuzz)
-
 # C++ library core
 add_library(meettext_core STATIC
     cpp/src/indel_algorithm.cpp
@@ -45,6 +44,9 @@ nanobind_add_module(_native
     cpp/src/bindings.cpp
 )
 target_link_libraries(meettext_core PRIVATE rapidfuzz::rapidfuzz)
+if(MINGW)
+    target_link_options(_native PRIVATE -static-libgcc -static-libstdc++ -static)
+endif()
 target_link_libraries(_native PRIVATE meettext_core)
 
 # Make the python/meettext dir
