@@ -1,6 +1,6 @@
 #include <meettext/algorithms/algorithm.hpp>
 #include <meettext/algorithms/indel_algorithm.hpp>
-#include <meettext/bindings/trampoline.hpp>
+#include <meettext/bindings/algorithm_trampoline.hpp>
 #include <nanobind/nanobind.h>
 #include <nanobind/stl/string.h>
 #include <nanobind/stl/string_view.h>
@@ -8,7 +8,8 @@
 namespace nb = nanobind;
 namespace algorithm_tm = meettext::algorithms;
 namespace bindings_tm = meettext::bindings;
-NB_MODULE(_native, m) { // NOLINT(bugprone-signed-bitwise, performance-unnecessary-value-param)
+NB_MODULE(_native, m) {
+
     m.doc() = "Textmatch native backend";
     nb::class_<algorithm_tm::Algorithm, bindings_tm::PyAlgorithm>(m, "Algorithm")
         .def(nb::init<>())

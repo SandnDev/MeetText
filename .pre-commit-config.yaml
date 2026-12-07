@@ -1,6 +1,14 @@
 repos:
-  - repo: https://github.com/pre-commit/mirrors-clang-format
-    rev: v19.1.7
+  - repo: local
+    hooks:
+      - id: clang-format
+        name: clang-format
+        entry: clang-format -i
+        language: system
+        types_or: [c++, c]
+        files: ^cpp/.*\.(cpp|hpp|c|h)$
+  - repo: https://github.com/pre-commit/mirrors-clang-format/
+    rev: v23.1.5
     hooks:
       - id: clang-format
         types_or: [c++, c]
@@ -22,7 +30,7 @@ repos:
         pass_filenames: false
       - id: clang-tidy
         name: clang-tidy
-        entry: clang-tidy -p build-tidy --config-file=.clang-tidy
+        entry: clang-tidy -p build --config-file=.clang-tidy
         language: system
         types_or: [c++, c]
         files: ^cpp/src/.*\.(cpp|c)$

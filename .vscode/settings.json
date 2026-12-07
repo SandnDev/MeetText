@@ -1,10 +1,14 @@
 {
     "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
     "cmake.configureOnOpen": true,
+    "cmake.generator": "Ninja",
     "cmake.useCMakePresets": "always",
     "python.testing.pytestArgs": [
         "python"
     ],
     "python.testing.unittestEnabled": false,
-    "python.testing.pytestEnabled": true
+    "python.testing.pytestEnabled": true,
+    "clangd.arguments": [
+        "--compile-commands-dir=build"
+    ]
 }

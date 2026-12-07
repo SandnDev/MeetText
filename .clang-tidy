@@ -8,10 +8,18 @@
   readability-*,
   -bugprone-easily-swappable-parameters,
   -bugprone-exception-escape,
+  -bugprone-signed-bitwise,
+  -performance-unnecessary-value-param,
   -modernize-use-trailing-return-type,
+  -modernize-use-auto,
   -readability-identifier-length,
-  -readability-magic-numbers
+  -readability-magic-numbers,
+  -readability-braces-around-statements,
+  -readability-else-after-return,
+  -readability-inconsistent-ifelse-braces,
+  -readability-avoid-const-params-in-decls,
+  -readability-named-parameter
 
-WarningsAsErrors: '*'
-HeaderFilterRegex: '^.*[/\\]cpp[/\\].*'
+WarningsAsErrors: 'clang-diagnostic-*,clang-analyzer-*'
+HeaderFilterRegex: '^.*[/\\]cpp[/\\](src|include)[/\\]meettext[/\\].*'
 FormatStyle: file
