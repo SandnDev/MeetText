@@ -42,8 +42,7 @@ DEALINGS IN THE SOFTWARE.
 #if UTF_CPP_CPLUSPLUS >= 201103L // C++ 11 or later
 #define UTF_CPP_OVERRIDE override
 #define UTF_CPP_NOEXCEPT noexcept
-#define UTF_CPP_STATIC_ASSERT(condition)                                       \
-    static_assert(condition, "UTFCPP static assert");
+#define UTF_CPP_STATIC_ASSERT(condition) static_assert(condition, "UTFCPP static assert");
 #else // C++ 98/03
 #define UTF_CPP_OVERRIDE
 #define UTF_CPP_NOEXCEPT throw()
@@ -158,18 +157,16 @@ utf_error increase_safely(octet_iterator& it, const octet_iterator end) {
     return UTF8_OK;
 }
 
-#define UTF8_CPP_INCREASE_AND_RETURN_ON_ERROR(IT, END)                         \
-    {                                                                          \
-        utf_error ret = increase_safely(IT, END);                              \
-        if (ret != UTF8_OK)                                                    \
-            return ret;                                                        \
+#define UTF8_CPP_INCREASE_AND_RETURN_ON_ERROR(IT, END)                                             \
+    {                                                                                              \
+        utf_error ret = increase_safely(IT, END);                                                  \
+        if (ret != UTF8_OK)                                                                        \
+            return ret;                                                                            \
     }
 
 /// get_sequence_x functions decode utf-8 sequences of the length x
 template <typename octet_iterator>
-utf_error get_sequence_1(octet_iterator& it,
-                         octet_iterator end,
-                         utfchar32_t& code_point) {
+utf_error get_sequence_1(octet_iterator& it, octet_iterator end, utfchar32_t& code_point) {
     if (it == end)
         return NOT_ENOUGH_ROOM;
 
@@ -179,9 +176,7 @@ utf_error get_sequence_1(octet_iterator& it,
 }
 
 template <typename octet_iterator>
-utf_error get_sequence_2(octet_iterator& it,
-                         octet_iterator end,
-                         utfchar32_t& code_point) {
+utf_error get_sequence_2(octet_iterator& it, octet_iterator end, utfchar32_t& code_point) {
     if (it == end)
         return NOT_ENOUGH_ROOM;
 
@@ -201,9 +196,7 @@ utf_error get_sequence_2(octet_iterator& it,
 }
 
 template <typename octet_iterator>
-utf_error get_sequence_3(octet_iterator& it,
-                         octet_iterator end,
-                         utfchar32_t& code_point) {
+utf_error get_sequence_3(octet_iterator& it, octet_iterator end, utfchar32_t& code_point) {
     if (it == end)
         return NOT_ENOUGH_ROOM;
 
@@ -231,9 +224,7 @@ utf_error get_sequence_3(octet_iterator& it,
 }
 
 template <typename octet_iterator>
-utf_error get_sequence_4(octet_iterator& it,
-                         octet_iterator end,
-                         utfchar32_t& code_point) {
+utf_error get_sequence_4(octet_iterator& it, octet_iterator end, utfchar32_t& code_point) {
     if (it == end)
         return NOT_ENOUGH_ROOM;
 
@@ -421,8 +412,7 @@ inline utf_error validate_next(octet_iterator& it, octet_iterator end) {
 }
 
 template <typename word_iterator>
-utf_error
-validate_next16(word_iterator& it, word_iterator end, utfchar32_t& code_point) {
+utf_error validate_next16(word_iterator& it, word_iterator end, utfchar32_t& code_point) {
     // Make sure the iterator dereferences a large enough type
     typedef typename std::iterator_traits<word_iterator>::value_type word_type;
     UTF_CPP_STATIC_ASSERT(sizeof(word_type) >= sizeof(utfchar16_t));
@@ -449,8 +439,7 @@ validate_next16(word_iterator& it, word_iterator end, utfchar32_t& code_point) {
             const utfchar16_t second_word = *it++;
             if (is_trail_surrogate(static_cast<utfchar32_t>(second_word))) {
                 code_point = static_cast<utfchar32_t>(first_word << 10) +
-                             static_cast<utfchar32_t>(second_word) +
-                             SURROGATE_OFFSET;
+                             static_cast<utfchar32_t>(second_word) + SURROGATE_OFFSET;
                 return UTF8_OK;
             } else
                 err = INCOMPLETE_SEQUENCE;
@@ -494,10 +483,11 @@ inline char* append(utfchar32_t cp, char* result) {
 // Hopefully, most common case: the caller uses back_inserter
 // i.e. append(cp, std::back_inserter(str));
 template <typename container_type>
-std::back_insert_iterator<container_type>
-append(utfchar32_t cp, std::back_insert_iterator<container_type> result) {
-    return append<std::back_insert_iterator<container_type>,
-                  typename container_type::value_type>(cp, result);
+std::back_insert_iterator<container_type> append(utfchar32_t cp,
+                                                 std::back_insert_iterator<container_type> result) {
+    return append<std::back_insert_iterator<container_type>, typename container_type::value_type>(
+        cp,
+        result);
 }
 
 // The caller uses some other kind of output operator - not covered above
@@ -521,8 +511,7 @@ word_iterator append16(utfchar32_t cp, word_iterator result) {
         // Code points from the supplementary planes are encoded via surrogate
         // pairs
         *(result++) = static_cast<word_type>(LEAD_OFFSET + (cp >> 10));
-        *(result++) =
-            static_cast<word_type>(TRAIL_SURROGATE_MIN + (cp & 0x3FF));
+        *(result++) = static_cast<word_type>(TRAIL_SURROGATE_MIN + (cp & 0x3FF));
     }
     return result;
 }
@@ -532,8 +521,9 @@ word_iterator append16(utfchar32_t cp, word_iterator result) {
 template <typename container_type>
 std::back_insert_iterator<container_type>
 append16(utfchar32_t cp, std::back_insert_iterator<container_type> result) {
-    return append16<std::back_insert_iterator<container_type>,
-                    typename container_type::value_type>(cp, result);
+    return append16<std::back_insert_iterator<container_type>, typename container_type::value_type>(
+        cp,
+        result);
 }
 
 // The caller uses some other kind of output operator - not covered above
@@ -556,8 +546,7 @@ template <typename octet_iterator>
 octet_iterator find_invalid(octet_iterator start, octet_iterator end) {
     octet_iterator result = start;
     while (result != end) {
-        utf8::internal::utf_error err_code =
-            utf8::internal::validate_next(result, end);
+        utf8::internal::utf_error err_code = utf8::internal::validate_next(result, end);
         if (err_code != internal::UTF8_OK)
             return result;
     }
@@ -571,8 +560,7 @@ inline const char* find_invalid(const char* str) {
 
 inline std::size_t find_invalid(const std::string& s) {
     std::string::const_iterator invalid = find_invalid(s.begin(), s.end());
-    return (invalid == s.end()) ? std::string::npos
-                                : static_cast<std::size_t>(invalid - s.begin());
+    return (invalid == s.end()) ? std::string::npos : static_cast<std::size_t>(invalid - s.begin());
 }
 
 template <typename octet_iterator>
@@ -593,8 +581,7 @@ inline word_iterator find_invalid16(word_iterator start, word_iterator end) {
     word_iterator result = start;
     while (result != end) {
         utfchar32_t dummy_cp = 0;
-        utf8::internal::utf_error err_code =
-            utf8::internal::validate_next16(result, end, dummy_cp);
+        utf8::internal::utf_error err_code = utf8::internal::validate_next16(result, end, dummy_cp);
         if (err_code != internal::UTF8_OK)
             return result;
     }

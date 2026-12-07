@@ -112,8 +112,7 @@ output_iterator replace_invalid(octet_iterator start,
                                 utfchar32_t replacement) {
     while (start != end) {
         octet_iterator sequence_start = start;
-        internal::utf_error err_code =
-            utf8::internal::validate_next(start, end);
+        internal::utf_error err_code = utf8::internal::validate_next(start, end);
         switch (err_code) {
         case internal::UTF8_OK:
             for (octet_iterator it = sequence_start; it != start; ++it)
@@ -149,13 +148,9 @@ replace_invalid(octet_iterator start, octet_iterator end, output_iterator out) {
     return utf8::replace_invalid(start, end, out, replacement_marker);
 }
 
-inline std::string replace_invalid(const std::string& s,
-                                   utfchar32_t replacement) {
+inline std::string replace_invalid(const std::string& s, utfchar32_t replacement) {
     std::string result;
-    replace_invalid(s.begin(),
-                    s.end(),
-                    std::back_inserter(result),
-                    replacement);
+    replace_invalid(s.begin(), s.end(), std::back_inserter(result), replacement);
     return result;
 }
 
@@ -199,8 +194,7 @@ output_iterator replace_invalid16(word_iterator start,
 }
 
 template <typename word_iterator, typename output_iterator>
-output_iterator
-replace_invalid16(word_iterator start, word_iterator end, output_iterator out) {
+output_iterator replace_invalid16(word_iterator start, word_iterator end, output_iterator out) {
     static const utfchar32_t replacement_marker =
         static_cast<utfchar32_t>(utf8::internal::mask16(0xfffd));
     return utf8::replace_invalid16(start, end, out, replacement_marker);
@@ -267,8 +261,7 @@ utfchar32_t prior16(word_iterator& it, word_iterator start) {
         throw not_enough_room();
 
     word_iterator end = it;
-    while (
-        utf8::internal::is_trail_surrogate(static_cast<utfchar32_t>(*(--it))))
+    while (utf8::internal::is_trail_surrogate(static_cast<utfchar32_t>(*(--it))))
         if (it == start)
             throw invalid_utf16(*it);
     return utf8::peek_next16(it, end);
@@ -301,8 +294,8 @@ void advance16(word_iterator& it, distance_type n, word_iterator end) {
 }
 
 template <typename octet_iterator>
-typename std::iterator_traits<octet_iterator>::difference_type
-distance(octet_iterator first, octet_iterator last) {
+typename std::iterator_traits<octet_iterator>::difference_type distance(octet_iterator first,
+                                                                        octet_iterator last) {
     typename std::iterator_traits<octet_iterator>::difference_type dist;
     for (dist = 0; first < last; ++dist)
         utf8::next(first, last);
@@ -310,8 +303,8 @@ distance(octet_iterator first, octet_iterator last) {
 }
 
 template <typename word_iterator>
-typename std::iterator_traits<word_iterator>::difference_type
-distance16(word_iterator first, word_iterator last) {
+typename std::iterator_traits<word_iterator>::difference_type distance16(word_iterator first,
+                                                                         word_iterator last) {
     typename std::iterator_traits<word_iterator>::difference_type dist;
     for (dist = 0; first < last; ++dist)
         utf8::next16(first, last);
@@ -319,22 +312,18 @@ distance16(word_iterator first, word_iterator last) {
 }
 
 template <typename u16bit_iterator, typename octet_iterator>
-octet_iterator
-utf16to8(u16bit_iterator start, u16bit_iterator end, octet_iterator result) {
+octet_iterator utf16to8(u16bit_iterator start, u16bit_iterator end, octet_iterator result) {
     while (start != end) {
-        utfchar32_t cp =
-            static_cast<utfchar32_t>(utf8::internal::mask16(*start++));
+        utfchar32_t cp = static_cast<utfchar32_t>(utf8::internal::mask16(*start++));
         // Take care of surrogate pairs first
         if (utf8::internal::is_lead_surrogate(cp)) {
             if (start != end) {
                 const utfchar32_t trail_surrogate =
                     static_cast<utfchar32_t>(utf8::internal::mask16(*start++));
                 if (utf8::internal::is_trail_surrogate(trail_surrogate))
-                    cp = (cp << 10) + trail_surrogate +
-                         internal::SURROGATE_OFFSET;
+                    cp = (cp << 10) + trail_surrogate + internal::SURROGATE_OFFSET;
                 else
-                    throw invalid_utf16(
-                        static_cast<utfchar16_t>(trail_surrogate));
+                    throw invalid_utf16(static_cast<utfchar16_t>(trail_surrogate));
             } else
                 throw invalid_utf16(static_cast<utfchar16_t>(cp));
 
@@ -349,15 +338,12 @@ utf16to8(u16bit_iterator start, u16bit_iterator end, octet_iterator result) {
 }
 
 template <typename u16bit_iterator, typename octet_iterator>
-u16bit_iterator
-utf8to16(octet_iterator start, octet_iterator end, u16bit_iterator result) {
+u16bit_iterator utf8to16(octet_iterator start, octet_iterator end, u16bit_iterator result) {
     while (start < end) {
         const utfchar32_t cp = utf8::next(start, end);
         if (cp > 0xffff) { // make a surrogate pair
-            *result++ =
-                static_cast<utfchar16_t>((cp >> 10) + internal::LEAD_OFFSET);
-            *result++ = static_cast<utfchar16_t>((cp & 0x3ff) +
-                                                 internal::TRAIL_SURROGATE_MIN);
+            *result++ = static_cast<utfchar16_t>((cp >> 10) + internal::LEAD_OFFSET);
+            *result++ = static_cast<utfchar16_t>((cp & 0x3ff) + internal::TRAIL_SURROGATE_MIN);
         } else
             *result++ = static_cast<utfchar16_t>(cp);
     }
@@ -365,8 +351,7 @@ utf8to16(octet_iterator start, octet_iterator end, u16bit_iterator result) {
 }
 
 template <typename octet_iterator, typename u32bit_iterator>
-octet_iterator
-utf32to8(u32bit_iterator start, u32bit_iterator end, octet_iterator result) {
+octet_iterator utf32to8(u32bit_iterator start, u32bit_iterator end, octet_iterator result) {
     while (start != end)
         result = utf8::append(*(start++), result);
 
@@ -374,8 +359,7 @@ utf32to8(u32bit_iterator start, u32bit_iterator end, octet_iterator result) {
 }
 
 template <typename octet_iterator, typename u32bit_iterator>
-u32bit_iterator
-utf8to32(octet_iterator start, octet_iterator end, u32bit_iterator result) {
+u32bit_iterator utf8to32(octet_iterator start, octet_iterator end, u32bit_iterator result) {
     while (start < end)
         (*result++) = utf8::next(start, end);
 
@@ -413,8 +397,7 @@ class iterator {
     }
     bool operator==(const iterator& rhs) const {
         if (range_start != rhs.range_start || range_end != rhs.range_end)
-            throw std::logic_error(
-                "Comparing utf-8 iterators defined with different ranges");
+            throw std::logic_error("Comparing utf-8 iterators defined with different ranges");
         return (it == rhs.it);
     }
     bool operator!=(const iterator& rhs) const {
@@ -470,8 +453,7 @@ class iterator16 {
     }
     bool operator==(const iterator16& rhs) const {
         if (range_start != rhs.range_start || range_end != rhs.range_end)
-            throw std::logic_error(
-                "Comparing utf-16 iterators defined with different ranges");
+            throw std::logic_error("Comparing utf-16 iterators defined with different ranges");
         return (it == rhs.it);
     }
     bool operator!=(const iterator16& rhs) const {

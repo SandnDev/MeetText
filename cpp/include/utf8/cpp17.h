@@ -66,10 +66,7 @@ inline bool is_valid(std::string_view s) {
 
 inline std::string replace_invalid(std::string_view s, char32_t replacement) {
     std::string result;
-    replace_invalid(s.begin(),
-                    s.end(),
-                    std::back_inserter(result),
-                    replacement);
+    replace_invalid(s.begin(), s.end(), std::back_inserter(result), replacement);
     return result;
 }
 
@@ -80,8 +77,7 @@ inline std::string replace_invalid(std::string_view s) {
 }
 
 inline std::size_t find_invalid16(const std::u16string_view& s) {
-    std::u16string_view::const_iterator invalid =
-        find_invalid16(s.begin(), s.end());
+    std::u16string_view::const_iterator invalid = find_invalid16(s.begin(), s.end());
     return (invalid == s.end()) ? std::u16string_view::npos
                                 : static_cast<std::size_t>(invalid - s.begin());
 }
@@ -90,13 +86,9 @@ inline bool is_valid16(const std::u16string_view& s) {
     return is_valid16(s.begin(), s.end());
 }
 
-inline std::u16string replace_invalid16(std::u16string_view s,
-                                        char32_t replacement) {
+inline std::u16string replace_invalid16(std::u16string_view s, char32_t replacement) {
     std::u16string result;
-    replace_invalid16(s.begin(),
-                      s.end(),
-                      std::back_inserter(result),
-                      replacement);
+    replace_invalid16(s.begin(), s.end(), std::back_inserter(result), replacement);
     return result;
 }
 

@@ -88,13 +88,9 @@ inline bool is_valid(const std::u8string& s) {
     return is_valid(s.begin(), s.end());
 }
 
-inline std::u8string replace_invalid(const std::u8string& s,
-                                     char32_t replacement) {
+inline std::u8string replace_invalid(const std::u8string& s, char32_t replacement) {
     std::u8string result;
-    replace_invalid(s.begin(),
-                    s.end(),
-                    std::back_inserter(result),
-                    replacement);
+    replace_invalid(s.begin(), s.end(), std::back_inserter(result), replacement);
     return result;
 }
 

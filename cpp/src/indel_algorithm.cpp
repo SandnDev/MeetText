@@ -11,11 +11,8 @@ meettext::algorithms::IndelAlgorithm::IndelAlgorithm(double min_score) {
     this->min_score = min_score;
 }
 
-double
-meettext::algorithms::IndelAlgorithm::match(std::string_view input,
-                                            std::string_view target) const {
+double meettext::algorithms::IndelAlgorithm::match(std::string_view input,
+                                                   std::string_view target) const {
 
-    return rapidfuzz::fuzz::ratio(utf8_viewer{input},
-                                  utf8_viewer{target},
-                                  this->min_score);
+    return rapidfuzz::fuzz::ratio(utf8_viewer{input}, utf8_viewer{target}, this->min_score);
 }
