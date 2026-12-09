@@ -31,6 +31,7 @@ FetchContent_MakeAvailable(rapidfuzz)
 # C++ library core
 add_library(meettext_core STATIC
     cpp/src/indel_algorithm.cpp
+    cpp/src/fuzzy_engine.cpp
 )
 target_include_directories(meettext_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/cpp/include

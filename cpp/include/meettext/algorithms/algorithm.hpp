@@ -1,13 +1,15 @@
 #pragma once
 #include <string_view>
 
-/// @brief base class for all algorithms
 namespace meettext::algorithms {
 
+/// @brief base class for all algorithms
 class Algorithm {
+
   public:
     virtual ~Algorithm() = default;
     explicit Algorithm() = default;
+
     /// @brief match the input with target with a basic verification
     /// @param input the text to match
     /// @param target the target to compare
