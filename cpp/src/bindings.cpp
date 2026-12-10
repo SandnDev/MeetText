@@ -36,6 +36,11 @@ NB_MODULE(_native, m) {
              "Match the string with an algorithm",
              nb::arg("input"),
              nb::arg("target"))
+        .def("findBestMatch",
+             &engines::FuzzyEngine::findBestMatch,
+             "Returns the strongest match in the input list and target list ",
+             nb::arg("input_list"),
+             nb::arg("target_list"))
         .def("matchList",
              &engines::FuzzyEngine::matchList,
              "Match a whole list (must be the same length) and returns a list (index of the input "

@@ -1,3 +1,4 @@
+#include <cstddef>
 #include <meettext/algorithms/algorithm.hpp>
 #include <memory>
 #include <string_view>
@@ -16,9 +17,17 @@ class FuzzyEngine {
     [[nodiscard]]
     double matchString(std::string_view input, std::string_view target) const;
 
+    /// @brief find the candidat in the entiere list with the best score
+    /// @param input_list The list containing input
+    /// @param target_list The list containing targets
+    /// @return index input with the best score
+    [[nodiscard]]
+    size_t findBestMatch(const std::vector<std::string_view>& input_list,
+                         const std::vector<std::string_view>& target_list) const;
+
     /// @brief match the input list with the correpsonding list
-    /// @param input_list
-    /// @param target_list
+    /// @param input_list The list containing input
+    /// @param target_list The list containing targets
     /// @return list containing index corresponding output
     [[nodiscard]]
     std::vector<double> matchList(const std::vector<std::string_view>& input_list,

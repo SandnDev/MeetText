@@ -15,6 +15,11 @@ class FuzzyEngine:
     def matchString(self, input: str, target: str) -> float:
         """Match the string with an algorithm"""
 
+    def findBestMatch(
+        self, input_list: Sequence[str], target_list: Sequence[str]
+    ) -> int:
+        """Returns the strongest match in the input list and target list"""
+
     def matchList(
         self, input_list: Sequence[str], output_list: Sequence[str]
     ) -> list[float]:
