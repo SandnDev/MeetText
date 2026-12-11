@@ -14,5 +14,9 @@ def test_native_match_algorithm(
     target_text: str,
     expected: int,
 ) -> None:
-    algorithm = mt.IndelAlgorithm(min_score)
-    assert round(algorithm.match(input_text, target_text)) == expected
+    algorithm = mt.Algorithm()
+    match_rank = algorithm.match(input_text, target_text)
+    if input_text == target_text:
+        assert match_rank == 100
+        return
+    assert match_rank == 0

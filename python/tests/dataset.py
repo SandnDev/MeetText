@@ -57,3 +57,75 @@ COMMON_CASES = [
     pytest.param(50, "hello world", "world hello", 0, id="swapped-cutoff-50-fail"),
     pytest.param(100, "", "", 100, id="both-empty-cutoff-100"),
 ]
+
+LIST_COMMON_CASE = [
+    pytest.param(
+        0, ["Welcome", "user"], ["Welcome", "user"], [100, 100], id="exact-list"
+    ),
+    pytest.param(
+        0, ["hello", "world"], ["world", "hello"], [20, 20], id="swapped-items"
+    ),
+    pytest.param(0, ["Café", "naïve"], ["Cafe", "naive"], [75, 80], id="unicode-items"),
+    pytest.param(0, ["🚀🔥", "📄✅"], ["🚀💧", "📄✅"], [50, 100], id="emoji-items"),
+    pytest.param(0, ["dup", "dup"], ["dup", "other"], [100, 0], id="duplicates"),
+    pytest.param(0, ["abc", "def"], ["xyz", "uvw"], [0, 0], id="no-match"),
+    pytest.param(
+        0,
+        ["test\nline", "12345"],
+        ["test line", "12354"],
+        [89, 80],
+        id="whitespace-and-digits",
+    ),
+    pytest.param(
+        80, ["Welcome", "user"], ["Welcome", "user"], [100, 100], id="cutoff-pass"
+    ),
+    pytest.param(
+        90, ["Welcome", "user"], ["Welcome", "UsER"], [100, 0], id="cutoff-fail"
+    ),
+]
+
+FIND_BEST_MATCH_CASES = [
+    pytest.param(
+        0, ["abc", "hello", "xyz"], ["def", "hello", "uvw"], 1, id="best-in-middle"
+    ),
+    pytest.param(
+        0,
+        ["first", "second", "third"],
+        ["first", "second", "third"],
+        0,
+        id="tie-keeps-first-index",
+    ),
+    pytest.param(0, ["a", "b", "last"], ["x", "y", "last"], 2, id="best-at-end"),
+    pytest.param(
+        0, ["abc", "def", "ghi"], ["xyz", "uvw", "rst"], 0, id="all-zero-keeps-first"
+    ),
+    pytest.param(0, ["🚀🔥", "📄✅", "💧"], ["🚀💧", "📄✅", "🔥"], 1, id="emoji-best"),
+    pytest.param(
+        0, ["日本語", "Привет"], ["日本", "Привет мир"], 0, id="kanji-vs-cyrillic"
+    ),
+    pytest.param(
+        0,
+        ["Welcome", "Wilcome", "Welcme"],
+        ["Welcome", "Welcome", "Welcome"],
+        0,
+        id="gradual-typos",
+    ),
+    pytest.param(
+        0,
+        ["test\nline", "12345", "nope"],
+        ["test line", "12354", "yep"],
+        0,
+        id="newline-vs-transposition",
+    ),
+    pytest.param(0, ["   ", " ", "abc"], [" ", " ", "xyz"], 1, id="spaces-exact-match"),
+    pytest.param(
+        0,
+        ["dup", "dup", "exact"],
+        ["dup", "other", "exact"],
+        0,
+        id="duplicate-tie-first",
+    ),
+    pytest.param(
+        80, ["abc", "hello", "xyz"], ["def", "hello", "uvw"], 1, id="with-min-score-80"
+    ),
+]
