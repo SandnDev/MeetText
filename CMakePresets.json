@@ -2,19 +2,19 @@
   "version": 6,
   "configurePresets": [
     {
-      "name": "default",
-      "displayName": "uv (.venv)",
-      "binaryDir": "${sourceDir}/build",
+      "name": "ninja-build",
+      "displayName": "Ninja (Debug)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ninja-build",
       "cacheVariables": {
-        "Python_EXECUTABLE": "${sourceDir}/.venv/Scripts/python.exe",
-        "Python_FIND_VIRTUALENV": "ONLY"
+        "CMAKE_BUILD_TYPE": "Debug"
       }
     }
   ],
   "buildPresets": [
     {
-      "name": "default",
-      "configurePreset": "default"
+      "name": "ninja-build",
+      "configurePreset": "ninja-build"
     }
   ]
 }
